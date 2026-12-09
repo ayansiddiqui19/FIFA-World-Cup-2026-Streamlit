@@ -1298,8 +1298,9 @@ def ask_football(
             "Please try again."
         )
 
+
 def apply_requested_language(answer, question, response_language):
-    """Translate the answer into the selected response language."""
+    """Translate chatbot answers using DeepL instead of Gemini."""
 
     if not answer:
         return answer
@@ -1310,49 +1311,55 @@ def apply_requested_language(answer, question, response_language):
     ):
         return answer
 
-    # Check whether Gemini is initialized.
-    if llm is None:
-        st.error(
-            "Translation unavailable: Gemini is not initialized. "
-            "Please check the Gemini API configuration."
+    language_codes = {
+        "arabic": "AR",
+        "chinese": "ZH",
+        "english": "EN-US",
+        "french": "FR",
+        "german": "DE",
+        "hindi": "HI",
+        "italian": "IT",
+        "japanese": "JA",
+        "korean": "KO",
+        "portuguese": "PT-PT",
+        "russian": "RU",
+        "spanish": "ES",
+        "turkish": "TR",
+    }
+
+    target_lang = language_codes.get(response_language.strip().casefold())
+
+    if not target_lang:
+        st.warning(
+            f"{response_language} is not configured in the DeepL language mapping."
         )
         return answer
 
+    if "DEEPL_AUTH_KEY" not in st.secrets:
+        st.error("DeepL API key is missing from Streamlit Secrets.")
+        return answer
+
     try:
-        print("TRANSLATION STARTED:", response_language)
+        translator = deepl.DeepLClient(st.secrets["DEEPL_AUTH_KEY"])
 
-        translation_chain = translation_prompt | llm | StrOutputParser()
-
-        translated_answer = translation_chain.invoke(
-            {
-                "question": question,
-                "response_language": response_language,
-                "answer": answer,
-            }
+        result = translator.translate_text(
+            answer,
+            target_lang=target_lang
         )
 
-        translated_answer = str(translated_answer).strip()
-
-        print("TRANSLATION RESPONSE:", translated_answer)
+        translated_answer = str(result.text).strip()
 
         if not translated_answer:
-            st.warning("Gemini returned an empty translation.")
+            st.warning("DeepL returned an empty translation.")
             return answer
 
         return translated_answer
 
     except Exception as exc:
-        error_details = f"{type(exc).__name__}: {exc}"
-
-        print("TRANSLATION ERROR:", error_details)
-
         st.error(
-            f"Translation failed for {response_language}.\n\n"
-            f"Error details: {error_details}"
+            f"Translation failed: {type(exc).__name__}: {exc}"
         )
-
         return answer
-
 # ---------------------------------------------------------------------
 # 8. Streamlit chatbot interface
 # ---------------------------------------------------------------------
