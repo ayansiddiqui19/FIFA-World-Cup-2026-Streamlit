@@ -190,6 +190,34 @@ def normalize_text(value: Any) -> str:
     )
     return re.sub(r"\s+", " ", value).strip().casefold()
 
+def normalize_question(question: str) -> str:
+    """Correct common typing mistakes before processing a question."""
+
+    q = normalize_text(str(question))
+
+    corrections = {
+        "plyer": "player",
+        "plyers": "players",
+        "plaryer": "player",
+        "platers": "players",
+        "grop": "group",
+        "grup": "group",
+        "maches": "matches",
+        "mach": "match",
+        "stadum": "stadium",
+        "stadiums": "stadiums",
+        "goel": "goal",
+        "goels": "goals",
+        "scorred": "scored",
+        "countrys": "countries",
+        "wrold": "world",
+        "cup2026": "cup 2026"
+    }
+
+    for wrong, correct in corrections.items():
+        q = re.sub(r"\b" + re.escape(wrong) + r"\b", correct, q)
+return q
+
 
 def safe_value(value: Any) -> str:
     """Convert CSV values to readable text without printing NaN."""
@@ -514,35 +542,90 @@ def find_team_names_in_text(question: str) -> list[str]:
     return found
 
 
+
 def find_player_matches(question: str) -> pd.DataFrame:
-    """Find exact player names from the players dataset mentioned in a question."""
+    """Find player names using exact and approximate name matching."""
+
+    import difflib
+
     if "Player_Name" not in players_df.columns:
         return players_df.iloc[0:0]
 
-    normalized_question = normalize_text(question)
-    player_names = [
-        str(name)
-        for name in players_df["Player_Name"].dropna().unique().tolist()
-        if str(name).strip()
-    ]
-    player_names.sort(key=len, reverse=True)
+    normalized_question = normalize_question(question)
 
-    matched_names = []
+    player_names = (
+        players_df["Player_Name"]
+        .dropna()
+        .astype(str)
+        .unique()
+        .tolist()
+    )
+
+    # First, try exact name matching.
+    exact_matches = []
+
+    for name in sorted(player_names, key=len, reverse=True):
+        normalized_name = normalize_text(name)
+
+        if normalized_name and normalized_name in normalized_question:
+            exact_matches.append(name)
+
+    if exact_matches:
+        best_name = exact_matches[0]
+        return players_df[
+            players_df["Player_Name"].astype(str).apply(
+                lambda x: normalize_text(x) == normalize_text(best_name)
+            )
+        ]
+
+    # If exact matching fails, compare player names with question words.
+    ignored_words = {
+        "tell", "about", "player", "players", "who", "is", "the",
+        "what", "how", "many", "goals", "goal", "scored", "score",
+        "did", "has", "have", "in", "world", "cup", "2026",
+        "give", "me", "information", "details", "show"
+    }
+
+    words = [
+        word for word in normalized_question.split()
+        if word not in ignored_words and len(word) >= 4
+    ]
+
+    candidates = []
+
+    for size in range(1, min(4, len(words)) + 1):
+        for start in range(len(words) - size + 1):
+            candidates.append(" ".join(words[start:start + size]))
+
+    best_name = None
+    best_score = 0.0
+
     for name in player_names:
         normalized_name = normalize_text(name)
-        if not normalized_name:
-            continue
-        if normalized_name in normalized_question:
-            matched_names.append(name)
 
-    if not matched_names:
-        return players_df.iloc[0:0]
+        name_parts = normalized_name.split()
+        name_candidates = [normalized_name] + [
+            part for part in name_parts if len(part) >= 4
+        ]
 
-    best_name = matched_names[0]
-    return players_df[
-        players_df["Player_Name"].astype(str).map(normalize_text)
-        == normalize_text(best_name)
-    ]
+        for candidate in candidates:
+            for name_candidate in name_candidates:
+                score = difflib.SequenceMatcher(
+                    None, candidate, name_candidate
+                ).ratio()
+
+                if score > best_score:
+                    best_score = score
+                    best_name = name
+
+    if best_name is not None and best_score >= 0.82:
+        return players_df[
+            players_df["Player_Name"].astype(str).apply(
+                lambda x: normalize_text(x) == normalize_text(best_name)
+            )
+        ]
+
+    return players_df.iloc[0:0]
 
 
 def format_frame(frame: pd.DataFrame, max_rows: int | None = None) -> str:
@@ -556,7 +639,22 @@ def format_frame(frame: pd.DataFrame, max_rows: int | None = None) -> str:
 
 def direct_answer(question: str) -> str | None:
     """Answer common factual/count/list/player/match questions directly."""
-    q = normalize_text(question)
+    q = normalize_question(question)
+    
+    # FIFA World Cup 2026 host countries
+    if (
+        "host countries" in q
+        or "host nations" in q
+        or "hosting countries" in q
+        or "who is hosting" in q
+        or "which countries host" in q
+        or "which country hosts" in q
+        or ("host" in q and "world cup" in q)
+    ):
+        return (
+            "The FIFA World Cup 2026 is jointly hosted by "
+            "Canada, Mexico, and the United States."
+        )
     if not q:
         return "Please enter a question."
 
@@ -621,6 +719,8 @@ def direct_answer(question: str) -> str | None:
         )
 
     # Full player list, optionally with a requested range.
+    
+    # Display all player records or a selected range.
     if any(
         phrase in q
         for phrase in (
@@ -629,27 +729,36 @@ def direct_answer(question: str) -> str | None:
             "list of players",
             "every player",
             "complete player list",
+            "complete list of players",
             "player records",
             "show players",
+            "show me players",
+            "players list",
+            "list players",
         )
     ):
         range_match = re.search(
             r"(?:players?|records?)\s*(\d+)\s*(?:to|-)\s*(\d+)",
             q,
         )
-        start, end = (1, 50)
+
+        start, end = 1, len(players_df)
+
         if range_match:
-            start, end = int(range_match.group(1)), int(range_match.group(2))
+            start = int(range_match.group(1))
+            end = int(range_match.group(2))
 
         total = len(players_df)
+
         if start < 1 or start > total or end < start:
             return f"Invalid range. Available player records: 1 to {total}."
 
         end = min(end, total)
+
         return (
-            f"Player records {start} to {end} of {total}\n\n"
-            + format_frame(players_df.iloc[start - 1 : end])
+            f"PLAYER_LIST_REQUEST:{start}:{end}"
         )
+
 
     # Group lookup: "Which group is Brazil in?"
     if (
