@@ -1,0 +1,49 @@
+name,continent,flag_icon,flag_unicode,fifa_code,group,confed,name_normalised
+Mexico,North America,🇲🇽,\u{1F1F2}\u{1F1FD},MEX,A,CONCACAF,mexico
+South Africa,Africa,🇿🇦,\u{1F1FF}\u{1F1E6},RSA,A,CAF,south africa
+South Korea,Asia,🇰🇷,\u{1F1F0}\u{1F1F7},KOR,A,AFC,south korea
+Czech Republic,Europe,🇨🇿,\u{1F1E8}\u{1F1FF},CZE,A,UEFA,czech republic
+Canada,North America,🇨🇦,\u{1F1E8}\u{1F1E6},CAN,B,CONCACAF,canada
+Bosnia & Herzegovina,Europe,🇧🇦,\u{1F1E7}\u{1F1E6},BIH,B,UEFA,bosnia & herzegovina
+Qatar,Asia,🇶🇦,\u{1F1F6}\u{1F1E6},QAT,B,AFC,qatar
+Switzerland,Europe,🇨🇭,\u{1F1E8}\u{1F1ED},SUI,B,UEFA,switzerland
+Brazil,South America,🇧🇷,\u{1F1E7}\u{1F1F7},BRA,C,CONMEBOL,brazil
+Morocco,Africa,🇲🇦,\u{1F1F2}\u{1F1E6},MAR,C,CAF,morocco
+Haiti,North America,🇭🇹,\u{1F1ED}\u{1F1F9},HAI,C,CONCACAF,haiti
+Scotland,Europe,🏴󠁧󠁢󠁳󠁣󠁴󠁿,\u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F},SCO,C,UEFA,scotland
+USA,North America,🇺🇸,\u{1F1FA}\u{1F1F8},USA,D,CONCACAF,usa
+Paraguay,South America,🇵🇾,\u{1F1F5}\u{1F1FE},PAR,D,CONMEBOL,paraguay
+Australia,Oceania,🇦🇺,\u{1F1E6}\u{1F1FA},AUS,D,AFC,australia
+Turkey,Europe,🇹🇷,\u{1F1F9}\u{1F1F7},TUR,D,UEFA,turkey
+Germany,Europe,🇩🇪,\u{1F1E9}\u{1F1EA},GER,E,UEFA,germany
+Curaçao,North America,🇨🇼,\u{1F1E8}\u{1F1FC},CUW,E,CONCACAF,curaçao
+Ivory Coast,Africa,🇨🇮,\u{1F1E8}\u{1F1EE},CIV,E,CAF,ivory coast
+Ecuador,South America,🇪🇨,\u{1F1EA}\u{1F1E8},ECU,E,CONMEBOL,ecuador
+Netherlands,Europe,🇳🇱,\u{1F1F3}\u{1F1F1},NED,F,UEFA,netherlands
+Japan,Asia,🇯🇵,\u{1F1EF}\u{1F1F5},JPN,F,AFC,japan
+Sweden,Europe,🇸🇪,\u{1F1F8}\u{1F1EA},SWE,F,UEFA,sweden
+Tunisia,Africa,🇹🇳,\u{1F1F9}\u{1F1F3},TUN,F,CAF,tunisia
+Belgium,Europe,🇧🇪,\u{1F1E7}\u{1F1EA},BEL,G,UEFA,belgium
+Egypt,Africa,🇪🇬,\u{1F1EA}\u{1F1EC},EGY,G,CAF,egypt
+Iran,Asia,🇮🇷,\u{1F1EE}\u{1F1F7},IRN,G,AFC,iran
+New Zealand,Oceania,🇳🇿,\u{1F1F3}\u{1F1FF},NZL,G,OFC,new zealand
+Spain,Europe,🇪🇸,\u{1F1EA}\u{1F1F8},ESP,H,UEFA,spain
+Cape Verde,Africa,🇨🇻,\u{1F1E8}\u{1F1FB},CPV,H,CAF,cape verde
+Saudi Arabia,Asia,🇸🇦,\u{1F1F8}\u{1F1E6},KSA,H,AFC,saudi arabia
+Uruguay,South America,🇺🇾,\u{1F1FA}\u{1F1FE},URU,H,CONMEBOL,uruguay
+France,Europe,🇫🇷,\u{1F1EB}\u{1F1F7},FRA,I,UEFA,france
+Senegal,Africa,🇸🇳,\u{1F1F8}\u{1F1F3},SEN,I,CAF,senegal
+Iraq,Asia,🇮🇶,\u{1F1EE}\u{1F1F6},IRQ,I,AFC,iraq
+Norway,Europe,🇳🇴,\u{1F1F3}\u{1F1F4},NOR,I,UEFA,norway
+Argentina,South America,🇦🇷,\u{1F1E6}\u{1F1F7},ARG,J,CONMEBOL,argentina
+Algeria,Africa,🇩🇿,\u{1F1E9}\u{1F1FF},ALG,J,CAF,algeria
+Austria,Europe,🇦🇹,\u{1F1E6}\u{1F1F9},AUT,J,UEFA,austria
+Jordan,Asia,🇯🇴,\u{1F1EF}\u{1F1F4},JOR,J,AFC,jordan
+Portugal,Europe,🇵🇹,\u{1F1F5}\u{1F1F9},POR,K,UEFA,portugal
+DR Congo,Africa,🇨🇩,\u{1F1E8}\u{1F1E9},COD,K,CAF,dr congo
+Uzbekistan,Asia,🇺🇿,\u{1F1FA}\u{1F1FF},UZB,K,AFC,uzbekistan
+Colombia,South America,🇨🇴,\u{1F1E8}\u{1F1F4},COL,K,CONMEBOL,colombia
+England,Europe,🏴󠁧󠁢󠁥󠁮󠁧󠁿,\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F},ENG,L,UEFA,england
+Croatia,Europe,🇭🇷,\u{1F1ED}\u{1F1F7},CRO,L,UEFA,croatia
+Ghana,Africa,🇬🇭,\u{1F1EC}\u{1F1ED},GHA,L,CAF,ghana
+Panama,North America,🇵🇦,\u{1F1F5}\u{1F1E6},PAN,L,CONCACAF,panama
