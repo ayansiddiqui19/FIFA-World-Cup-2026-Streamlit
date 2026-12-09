@@ -386,7 +386,6 @@ def get_retriever():
             model_kwargs={"device": "cpu"},
             encode_kwargs={
                 "normalize_embeddings": True,
-                "show_progress_bar": False,
                 "batch_size": 32,
             },
         )
