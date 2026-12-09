@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Any
 
 import streamlit as st
+import deepl
 
 st.set_page_config(
     page_title="FIFA World Cup 2026 AI Assistant",
