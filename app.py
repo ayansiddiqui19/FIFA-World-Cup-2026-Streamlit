@@ -1300,8 +1300,9 @@ def ask_football(
 
 
 
+
 def apply_requested_language(answer, question, response_language):
-    """Translate the answer when a specific response language is selected."""
+    """Translate the answer into the selected response language."""
 
     if not answer:
         return answer
@@ -1312,7 +1313,12 @@ def apply_requested_language(answer, question, response_language):
     ):
         return answer
 
+    # Check whether Gemini is initialized.
     if llm is None:
+        st.warning(
+            "Translation unavailable: Gemini is not initialized. "
+            "Please check the Gemini API configuration."
+        )
         return answer
 
     try:
@@ -1328,12 +1334,22 @@ def apply_requested_language(answer, question, response_language):
 
         translated_answer = str(translated_answer).strip()
 
-        return translated_answer if translated_answer else answer
+        if not translated_answer:
+            st.warning("Gemini returned an empty translation.")
+            return answer
+
+        return translated_answer
 
     except Exception as exc:
         print(
             f"Translation failed: {type(exc).__name__}: {exc}"
         )
+
+        st.warning(
+            f"Translation failed for {response_language}. "
+            "Please check the Streamlit app logs for the exact error."
+        )
+
         return answer
 # ---------------------------------------------------------------------
 # 8. Streamlit chatbot interface
