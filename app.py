@@ -1187,35 +1187,57 @@ def ask_football(
     try:
         player_record = find_player()
 
-        # Handle individual player goal-count questions first.
+        
+        # Handle individual player goal questions.
         if (
             player_record is not None
             and re.search(r"\bgoals?\b", normalize(question))
         ):
             player_name = str(player_record["Player_Name"])
 
-            matching_goals = goals_df[
+            all_matching_goals = goals_df[
                 goals_df["Player"].astype(str).apply(normalize)
                 == normalize(player_name)
             ].copy()
 
+            personal_goals = all_matching_goals.copy()
+
             # Exclude own goals from the player's personal goal total.
-            if "Own_Goal" in matching_goals.columns:
+            if "Own_Goal" in personal_goals.columns:
                 own_goal_values = (
-                    matching_goals["Own_Goal"]
+                    personal_goals["Own_Goal"]
                     .astype(str)
                     .str.strip()
                     .str.casefold()
                 )
-                matching_goals = matching_goals[
+
+                personal_goals = personal_goals[
                     ~own_goal_values.isin(["true", "1", "yes"])
                 ]
 
-            total_goals = len(matching_goals)
+            total_goals = len(personal_goals)
+
+            if all_matching_goals.empty:
+                return (
+                    f"**{player_name}** has no goal records "
+                    "in the supplied FIFA World Cup 2026 dataset."
+                )
+
+            display_columns = [
+                column for column in [
+                    "Team", "Minute", "Match",
+                    "Date", "Round", "Own_Goal", "Penalty"
+                ]
+                if column in all_matching_goals.columns
+            ]
+
+            details = all_matching_goals[display_columns]
 
             return (
-                f"**{player_name}** scored **{total_goals} goals** "
-                "in the supplied FIFA World Cup 2026 dataset."
+                f"**{player_name}** scored **{total_goals} personal goals** "
+                "in the supplied FIFA World Cup 2026 dataset.\n\n"
+                "**Recorded goal events:**\n\n"
+                + details.to_string(index=False)
             )
 
         # Handle individual player information directly.
