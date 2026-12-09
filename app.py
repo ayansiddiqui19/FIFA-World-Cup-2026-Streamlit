@@ -190,6 +190,7 @@ def normalize_text(value: Any) -> str:
     )
     return re.sub(r"\s+", " ", value).strip().casefold()
 
+
 def normalize_question(question: str) -> str:
     """Correct common typing mistakes before processing a question."""
 
@@ -205,7 +206,6 @@ def normalize_question(question: str) -> str:
         "maches": "matches",
         "mach": "match",
         "stadum": "stadium",
-        "stadiums": "stadiums",
         "goel": "goal",
         "goels": "goals",
         "scorred": "scored",
@@ -216,7 +216,8 @@ def normalize_question(question: str) -> str:
 
     for wrong, correct in corrections.items():
         q = re.sub(r"\b" + re.escape(wrong) + r"\b", correct, q)
-return q
+
+    return q
 
 
 def safe_value(value: Any) -> str:
