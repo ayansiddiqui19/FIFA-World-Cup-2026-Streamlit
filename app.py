@@ -1341,17 +1341,18 @@ def apply_requested_language(answer, question, response_language):
 
         return translated_answer
 
-    except Exception as exc:
-        print(
-            f"Translation failed: {type(exc).__name__}: {exc}"
-        )
+    
+except Exception as exc:
+    error_details = f"{type(exc).__name__}: {exc}"
 
-        st.warning(
-            f"Translation failed for {response_language}. "
-            "Please check the Streamlit app logs for the exact error."
-        )
+    print("TRANSLATION ERROR:", error_details)
 
-        return answer
+    st.error(
+        f"Translation failed for {response_language}.\n\n"
+        f"Error details: {error_details}"
+    )
+
+    return answer
 # ---------------------------------------------------------------------
 # 8. Streamlit chatbot interface
 # ---------------------------------------------------------------------
