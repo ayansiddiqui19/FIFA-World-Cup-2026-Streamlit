@@ -1297,9 +1297,6 @@ def ask_football(
             "Please try again."
         )
 
-
-
-
 def apply_requested_language(answer, question, response_language):
     """Translate the answer into the selected response language."""
 
@@ -1314,7 +1311,7 @@ def apply_requested_language(answer, question, response_language):
 
     # Check whether Gemini is initialized.
     if llm is None:
-        st.warning(
+        st.error(
             "Translation unavailable: Gemini is not initialized. "
             "Please check the Gemini API configuration."
         )
@@ -1322,8 +1319,9 @@ def apply_requested_language(answer, question, response_language):
 
     try:
         print("TRANSLATION STARTED:", response_language)
+
         translation_chain = translation_prompt | llm | StrOutputParser()
-        
+
         translated_answer = translation_chain.invoke(
             {
                 "question": question,
@@ -1333,6 +1331,7 @@ def apply_requested_language(answer, question, response_language):
         )
 
         translated_answer = str(translated_answer).strip()
+
         print("TRANSLATION RESPONSE:", translated_answer)
 
         if not translated_answer:
@@ -1341,18 +1340,18 @@ def apply_requested_language(answer, question, response_language):
 
         return translated_answer
 
-    
-except Exception as exc:
-    error_details = f"{type(exc).__name__}: {exc}"
+    except Exception as exc:
+        error_details = f"{type(exc).__name__}: {exc}"
 
-    print("TRANSLATION ERROR:", error_details)
+        print("TRANSLATION ERROR:", error_details)
 
-    st.error(
-        f"Translation failed for {response_language}.\n\n"
-        f"Error details: {error_details}"
-    )
+        st.error(
+            f"Translation failed for {response_language}.\n\n"
+            f"Error details: {error_details}"
+        )
 
-    return answer
+        return answer
+
 # ---------------------------------------------------------------------
 # 8. Streamlit chatbot interface
 # ---------------------------------------------------------------------
