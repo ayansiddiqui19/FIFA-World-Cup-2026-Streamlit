@@ -1168,6 +1168,41 @@ def ask_football(
 
 
 
+def apply_requested_language(answer, question, response_language):
+    """Translate the answer when a specific response language is selected."""
+
+    if not answer:
+        return answer
+
+    if (
+        not response_language
+        or response_language == "Automatic (same language as question)"
+    ):
+        return answer
+
+    if llm is None:
+        return answer
+
+    try:
+        translation_chain = translation_prompt | llm | StrOutputParser()
+
+        translated_answer = translation_chain.invoke(
+            {
+                "question": question,
+                "response_language": response_language,
+                "answer": answer,
+            }
+        )
+
+        translated_answer = str(translated_answer).strip()
+
+        return translated_answer if translated_answer else answer
+
+    except Exception as exc:
+        print(
+            f"Translation failed: {type(exc).__name__}: {exc}"
+        )
+        return answer
 # ---------------------------------------------------------------------
 # 8. Streamlit chatbot interface
 # ---------------------------------------------------------------------
