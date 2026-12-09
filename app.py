@@ -1321,8 +1321,9 @@ def apply_requested_language(answer, question, response_language):
         return answer
 
     try:
+        print("TRANSLATION STARTED:", response_language)
         translation_chain = translation_prompt | llm | StrOutputParser()
-
+        
         translated_answer = translation_chain.invoke(
             {
                 "question": question,
@@ -1332,6 +1333,7 @@ def apply_requested_language(answer, question, response_language):
         )
 
         translated_answer = str(translated_answer).strip()
+        print("TRANSLATION RESPONSE:", translated_answer)
 
         if not translated_answer:
             st.warning("Gemini returned an empty translation.")
